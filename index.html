@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PodIntel ‚Äî Podcast Sponsor-Intelligence API</title>
+<title>PodIntel &mdash; Podcast Sponsor-Intelligence API</title>
 <style>
 :root{--bg:#0d1117;--panel:#161b22;--border:#30363d;--text:#e6edf3;--dim:#8b949e;--accent:#3fb950;--link:#58a6ff}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -216,8 +216,10 @@ attribution research &middot; a structured data tool for AI marketing agents (na
 <script>
 (function(){
   var src=(new URLSearchParams(location.search).get("src")||"direct").replace(/[^a-z0-9_-]/gi,"").slice(0,20)||"direct";
-  function beacon(name){var i=new Image(1,1);i.src="https://hits.sh/lurkscout.github.io/podintel-"+name+".svg?"+Date.now();
-    i.style.display="none";document.getElementById("beacons").appendChild(i);}
+  function beacon(name){
+    var u="https://api.counterapi.dev/v1/podintel/"+name+"/up";
+    try{fetch(u,{mode:"no-cors",cache:"no-store"});}catch(e){var i=new Image(1,1);i.src=u;}
+  }
   beacon("visit-"+src);
   ["cta-issue","cta-issue2","cta-email"].forEach(function(id){
     var el=document.getElementById(id);
