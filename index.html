@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PodIntel — Podcast Sponsor-Intelligence API</title>
+<style>
+:root{--bg:#0d1117;--panel:#161b22;--border:#30363d;--text:#e6edf3;--dim:#8b949e;--accent:#3fb950;--link:#58a6ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:24px}
+header{padding:56px 0 8px}
+h1{font-size:2.1rem;line-height:1.2;margin-bottom:14px}
+h2{font-size:1.35rem;margin:44px 0 12px}
+.sub{color:var(--dim);font-size:1.08rem;max-width:640px}
+.badge{display:inline-block;border:1px solid var(--border);border-radius:20px;padding:2px 12px;color:var(--dim);font-size:.8rem;margin-bottom:18px}
+pre{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;font-size:.78rem;line-height:1.45;margin:10px 0 6px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.endpoint{color:var(--accent);font-family:ui-monospace,monospace;font-size:.85rem}
+.note{color:var(--dim);font-size:.82rem;margin-bottom:18px}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:16px 0}
+.tier{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:16px}
+.tier h3{font-size:1rem;margin-bottom:4px}.tier .price{font-size:1.4rem;font-weight:700}
+.tier ul{list-style:none;color:var(--dim);font-size:.83rem;margin-top:8px}
+.cta{display:inline-block;background:var(--accent);color:#04260f;font-weight:700;padding:12px 22px;border-radius:8px;text-decoration:none;margin:8px 12px 8px 0}
+.cta.alt{background:transparent;color:var(--link);border:1px solid var(--border)}
+.faq p{color:var(--dim);margin-bottom:12px;font-size:.92rem}
+footer{border-top:1px solid var(--border);margin-top:56px;padding:22px 0;color:var(--dim);font-size:.8rem}
+a{color:var(--link)} .tagrow{margin:6px 0 0}
+.tag{display:inline-block;background:#1f6feb22;border:1px solid #1f6feb55;color:#79c0ff;border-radius:4px;font-size:.72rem;padding:1px 8px;margin-right:6px}
+</style></head><body><div class="wrap">
+<header>
+<span class="badge">Early access &middot; validation stage &middot; built in public</span>
+<h1>Know which brands sponsor which podcasts &mdash; as an API.</h1>
+<p class="sub">PodIntel is a self-service sponsor-intelligence API for developers and data teams.
+Episode-level sponsorship detections with verbatim evidence, promo codes, first/last-seen dates,
+confidence tiers, and full provenance. Built from public podcast data, continuously.</p>
+<p style="margin-top:22px">
+<a class="cta" id="cta-issue" href="https://github.com/SkyMarketAviation/podintel/issues/new?template=early-access.yml" rel="noopener">Get API Access</a>
+<a class="cta alt" id="cta-email" href="mailto:mksnow.ms@gmail.com?subject=PodIntel%20Early%20Access&body=Plan%20I%27d%20choose%20(Free%2F%2449%2F%24199%2F%24499)%3A%0AWhat%20I%27d%20use%20PodIntel%20for%3A%0AWhere%20I%20found%20this%3A">Join by email</a>
+</p>
+<div class="tagrow"><span class="tag">REST API</span><span class="tag">MCP server for AI agents</span><span class="tag">Bulk export</span><span class="tag">Webhooks (planned)</span></div>
+</header>
+
+<h2>Real output. Real shows. Real sponsors.</h2>
+<p class="note">Every sample below is unedited output from our validation corpus (314 episodes across 93 shows,
+US + DE + FR, July 2026). Only CONFIRMED-tier intelligence is shown &mdash; detections backed by explicit
+sponsor language or a promo artifact at high confidence. We publish what the model saw, verbatim.</p>
+
+<p class="endpoint">GET /v1/brands/AG1/sponsorships</p>
+<pre><code>{
+  "results": [
+    {
+      "show": "The Shawn Ryan Show",
+      "genre": "Society & Culture",
+      "published_at": "2026-07-27T10:00:00+00:00",
+      "tier": "CONFIRMED",
+      "confidence": 0.95,
+      "evidence": "Visit https://drinkag1.com/SRS to get a free AG1 Travel"
+    },
+    {
+      "show": "Huberman Lab",
+      "genre": "Health & Fitness",
+      "published_at": "2026-07-27T08:00:00+00:00",
+      "tier": "CONFIRMED",
+      "confidence": 0.95,
+      "evidence": "AG1: https://drinkag1.com/huberman"
+    },
+    {
+      "show": "Huberman Lab",
+      "genre": "Health & Fitness",
+      "published_at": "2026-07-23T08:00:00+00:00",
+      "tier": "CONFIRMED",
+      "confidence": 0.95,
+      "evidence": "AG1: https://drinkag1.com/huberman"
+    }
+  ]
+}</code></pre>
+
+<p class="endpoint">GET /v1/brands?min_shows=2&amp;tier=CONFIRMED &mdash; who&rsquo;s buying across shows</p>
+<pre><code>{
+  "results": [
+    {
+      "brand": "AG1",
+      "shows": 3,
+      "episodes": 7,
+      "genres": "Health & Fitness,Society & Culture,Leisure"
+    },
+    {
+      "brand": "Shopify",
+      "shows": 3,
+      "episodes": 5,
+      "genres": "Health & Fitness,Society & Culture,Science"
+    },
+    {
+      "brand": "Quince",
+      "shows": 3,
+      "episodes": 5,
+      "genres": "Health & Fitness,Science,History"
+    },
+    {
+      "brand": "American Financing",
+      "shows": 2,
+      "episodes": 3,
+      "genres": "News"
+    },
+    {
+      "brand": "ARMRA",
+      "shows": 2,
+      "episodes": 2,
+      "genres": "Comedy,Society & Culture"
+    }
+  ]
+}</code></pre>
+
+<p class="endpoint">GET /v1/campaigns/codes?tier=CONFIRMED &mdash; live promo-code campaigns</p>
+<pre><code>{
+  "results": [
+    {
+      "brand": "Visible",
+      "promo_code": "HANG",
+      "show": "Good Hang with Amy Poehler",
+      "uses": 2,
+      "last_seen": "2026-07-28T10:00:00+00:00"
+    },
+    {
+      "brand": "Birch Gold",
+      "promo_code": "MK",
+      "show": "The Megyn Kelly Show",
+      "uses": 2,
+      "last_seen": "2026-07-28T09:30:00+00:00"
+    },
+    {
+      "brand": "HexClad",
+      "promo_code": "MEIDAS",
+      "show": "The MeidasTouch Podcast",
+      "uses": 1,
+      "last_seen": "2026-07-28T08:30:00+00:00"
+    },
+    {
+      "brand": "Willie's Remedy",
+      "promo_code": "MEIDAS",
+      "show": "The MeidasTouch Podcast",
+      "uses": 1,
+      "last_seen": "2026-07-28T08:30:00+00:00"
+    },
+    {
+      "brand": "Magic Mind",
+      "promo_code": "JEN",
+      "show": "Habits and Hustle",
+      "uses": 4,
+      "last_seen": "2026-07-28T08:00:00+00:00"
+    }
+  ]
+}</code></pre>
+
+<p class="endpoint">GET /v1/brands/new?since=7d &mdash; brands newly buying podcast ads</p>
+<pre><code>{
+  "results": [
+    {
+      "brand": "HexClad",
+      "first_seen": "2026-07-28T08:30:00+00:00",
+      "episodes": 1,
+      "shows": "The MeidasTouch Podcast"
+    },
+    {
+      "brand": "Wildgrain",
+      "first_seen": "2026-07-28T08:30:00+00:00",
+      "episodes": 1,
+      "shows": "The MeidasTouch Podcast"
+    },
+    {
+      "brand": "Willie's Remedy",
+      "first_seen": "2026-07-28T08:30:00+00:00",
+      "episodes": 1,
+      "shows": "The MeidasTouch Podcast"
+    },
+    {
+      "brand": "HIMS",
+      "first_seen": "2026-07-28T08:30:00+00:00",
+      "episodes": 1,
+      "shows": "The MeidasTouch Podcast"
+    },
+    {
+      "brand": "The Wellness Company",
+      "first_seen": "2026-07-27T18:59:37+00:00",
+      "episodes": 1,
+      "shows": "The Megyn Kelly Show"
+    }
+  ]
+}</code></pre>
+
+<h2>What people build with this</h2>
+<p class="faq" style="color:var(--dim)">Advertiser prospecting lists for podcast sales teams &middot; competitor
+sponsorship monitoring for brands &middot; enrichment for podcast-outreach and PR tools &middot; promo-code
+attribution research &middot; a structured data tool for AI marketing agents (native MCP endpoint).</p>
+
+<h2>Pricing</h2>
+<p class="note">Planned pricing &mdash; early-access members lock their tier. Tell us which you&rsquo;d pick.</p>
+<div class="tiers">
+<div class="tier"><h3>Free</h3><div class="price">$0</div><ul><li>200 requests/mo</li><li>CONFIRMED tier only</li><li>Attribution required</li></ul></div>
+<div class="tier"><h3>Starter</h3><div class="price">$49<span style="font-size:.8rem">/mo</span></div><ul><li>5,000 requests/mo</li><li>All confidence tiers, labeled</li><li>Email support</li></ul></div>
+<div class="tier"><h3>Growth</h3><div class="price">$199<span style="font-size:.8rem">/mo</span></div><ul><li>50,000 requests/mo</li><li>Bulk CSV/JSON export</li><li>MCP priority access</li></ul></div>
+<div class="tier"><h3>Scale</h3><div class="price">$499<span style="font-size:.8rem">/mo</span></div><ul><li>Full firehose</li><li>Webhooks on new detections</li><li>Custom brand watchlists</li></ul></div>
+</div>
+<p><a class="cta" id="cta-issue2" href="https://github.com/SkyMarketAviation/podintel/issues/new?template=early-access.yml" rel="noopener">Join Early Access</a></p>
+
+<h2>Honest FAQ</h2>
+<div class="faq">
+<p><b>Is this live?</b> The extraction pipeline, database, and API run today in private preview; we are validating demand before opening self-serve keys. Early-access requests get first keys.</p>
+<p><b>How accurate is it?</b> We tier every detection (CONFIRMED / LIKELY / UNCERTAIN) and only present CONFIRMED as fact. We are completing an independent holdout evaluation before publishing accuracy numbers &mdash; we would rather show you verbatim evidence per claim than quote a marketing percentage.</p>
+<p><b>Where does the data come from?</b> Public podcast RSS feeds and show notes &mdash; data that is published openly by the shows themselves. Audio-transcript coverage is on the roadmap.</p>
+<p><b>What don&rsquo;t you have?</b> Ads that exist only in audio and never in show notes; historical archives beyond our crawl window (growing daily); spend estimates.</p>
+</div>
+<footer>PodIntel &mdash; early access. Contact: mksnow.ms@gmail.com &middot; No cookies, no trackers beyond an anonymous hit counter.
+<span id="beacons"></span></footer>
+</div>
+<script>
+(function(){
+  var src=(new URLSearchParams(location.search).get("src")||"direct").replace(/[^a-z0-9_-]/gi,"").slice(0,20)||"direct";
+  function beacon(name){var i=new Image(1,1);i.src="https://hits.sh/podintel.skymarket/"+name+".svg?"+Date.now();
+    i.style.display="none";document.getElementById("beacons").appendChild(i);}
+  beacon("visit-"+src);
+  ["cta-issue","cta-issue2","cta-email"].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el){el.addEventListener("click",function(){beacon("cta-"+(id==="cta-email"?"email":"issue")+"-"+src);});}
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,41 @@
+name: PodIntel early access request
+description: Request an API key for the PodIntel private preview.
+title: "Early access request"
+labels: ["early-access"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for your interest! This is a public issue — please don't post anything private here.
+        Prefer privacy? Email mksnow.ms@gmail.com with subject "PodIntel Early Access" instead.
+  - type: dropdown
+    id: plan
+    attributes:
+      label: Which plan would you choose?
+      options:
+        - Free ($0 — 200 req/mo)
+        - Starter ($49/mo)
+        - Growth ($199/mo)
+        - Scale ($499/mo)
+    validations:
+      required: true
+  - type: textarea
+    id: usecase
+    attributes:
+      label: What would you use PodIntel for?
+      placeholder: e.g. enriching our podcast outreach tool with sponsor data
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Where did you find us?
+      options: [Hacker News, Reddit, Indie Hackers, Search, Other]
+    validations:
+      required: true
+  - type: input
+    id: email
+    attributes:
+      label: Email (optional — this issue is public; leave blank to be contacted via GitHub)
+    validations:
+      required: false
